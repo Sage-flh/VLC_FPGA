@@ -1,0 +1,30 @@
+# Simulation waveforms and generated executables
+*.vcd
+sim_*
+a.out
+*.out
+build/
+
+# Generated reports / local document outputs
+论文输出/
+*.doc
+*.docx
+*.pdf
+
+# Presentation files
+*.ppt
+*.pptx
+
+# Temporary/download files
+*.downloading
+*.tmp
+*.bak
+*.zip
+*.rar
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+

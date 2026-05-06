@@ -1,0 +1,9 @@
+iverilog -g2012 -o sim_tx.vvp FPGA/tb_vlc_tx_top.v FPGA/vlc_tx_top.v FPGA/cmd_gen.v FPGA/frame_builder_tx.v FPGA/manchester_enc.v FPGA/tx_phy_out.v
+vvp sim_tx.vvp
+iverilog -g2012 -o sim_rx.vvp FPGA/tb_vlc_rx_top.v FPGA/vlc_rx_top.v FPGA/rx_frontend_sync.v FPGA/oversample_vote.v FPGA/manchester_dec.v FPGA/frame_parser_rx.v FPGA/crc8_core.v FPGA/ctrl_exec.v
+vvp sim_rx.vvp
+iverilog -g2012 -o sim_sys.vvp FPGA/tb_vlc_system_top.v FPGA/vlc_system_top.v FPGA/vlc_tx_top.v FPGA/cmd_gen.v FPGA/frame_builder_tx.v FPGA/manchester_enc.v FPGA/tx_phy_out.v FPGA/vlc_rx_top.v FPGA/rx_frontend_sync.v FPGA/oversample_vote.v FPGA/manchester_dec.v FPGA/frame_parser_rx.v FPGA/crc8_core.v FPGA/ctrl_exec.v
+vvp sim_sys.vvp
+gtkwave tx.vcd
+gtkwave rx.vcd
+gtkwave sys.vcd
